@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hampter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .container {
+      padding-top: 60px;
+    }
+    h1 {
+      font-size: 4.5rem;
+      color: black;
+      margin-bottom: 30px;
+      font-weight: normal;
+    }
+    .hampter {
+      width: 480px;
+      height: auto;
+      animation: spin 3s linear infinite;
+      margin-bottom: 30px;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .controls {
+      margin-top: 30px;
+    }
+    button {
+      font-size: 1.3rem;
+      padding: 12px 30px;
+      background: #000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>hampter</h1>
+    
+    <img src="https://static.wikia.nocookie.net/masquerade-of-frost/images/5/5c/Hampter.png/revision/latest/scale-to-width-down/500?cb=20240330182737" 
+         alt="hampter" class="hampter">
+    
+    <div class="controls">
+      <button onclick="playSong()">▶ Play Song</button>
+    </div>
+  </div>
+
+  <!-- YouTube Player -->
+  <iframe id="youtube" width="0" height="0" 
+          src="https://www.youtube.com/embed/YAgJ9XugGBo?enablejsapi=1" 
+          frameborder="0" allow="autoplay">
+  </iframe>
+
+  <script>
+    function playSong() {
+      const iframe = document.getElementById('youtube');
+      iframe.src = "https://www.youtube.com/embed/YAgJ9XugGBo?autoplay=1&loop=1&playlist=YAgJ9XugGBo";
+      iframe.width = "300";
+      iframe.height = "200";
+    }
+  </script>
+</body>
+</html>
